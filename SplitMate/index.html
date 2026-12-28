@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SplitMate</title>
+    <link rel="icon" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>
+          <img width="38" height="38" src="assets/favicon.svg" alt="" />
+          SplitMate
+        </h1>
+        <button id="reset" class="secondary">Reset Group</button>
+      </header>
+      <section class="hero">
+        <small>Total group expenses</small>
+        <h2 id="total"></h2>
+        <p>Equal split · INR · This page clears on refresh</p>
+      </section>
+      <div class="layout">
+        <aside>
+          <section>
+            <h3>Group members</h3>
+            <form id="group" class="row">
+              <input
+                aria-label="Member name"
+                placeholder="Member name"
+                id="name"
+                required
+                maxlength="50"
+              /><button>Add</button>
+            </form>
+            <p role="alert" id="memberError"></p>
+            <div class="row" id="members"></div>
+          </section>
+          <section>
+            <h3>New expense</h3>
+            <form id="expense">
+              <label
+                >Expense title<input
+                  id="title"
+                  required
+                  maxlength="100"
+                  placeholder="Dinner" /></label
+              ><label
+                >Amount (₹)<input
+                  id="amount"
+                  required
+                  inputmode="decimal"
+                  placeholder="0.00" /></label
+              ><label>Paid by<select id="payer" required></select></label
+              ><label
+                >Expense date<input id="date" type="date" required
+              /></label>
+              <p role="alert" id="error"></p>
+              <button id="save">Add Expense</button>
+            </form>
+          </section>
+        </aside>
+        <div>
+          <section>
+            <h3>Member balances</h3>
+            <p>Positive balances receive money. Negative balances owe money.</p>
+            <div id="balances"></div>
+          </section>
+          <section>
+            <h3>Transaction history</h3>
+            <div id="history"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
